@@ -1,0 +1,46 @@
+/* Keep every frame inside the chest's 36 × 30 grid, including the coin. */
+.chest-lid { transform-origin: 18px 5px; }
+.chest-coin, .chest-light, .chest-gleam { opacity: 0; }
+.chest-coin, .chest-spark { transform-box: fill-box; transform-origin: center; }
+
+[data-motion='on'] {
+  .chest-lid { animation: chest-open 4.8s steps(6) infinite; }
+  .chest-light { animation: chest-glow 4.8s steps(4) infinite; }
+  .chest-coin { animation: chest-reward 4.8s steps(5) infinite; }
+  .chest-gleam { animation: chest-shine 4.8s steps(18) infinite; }
+  .chest-spark { animation: chest-twinkle 1.6s steps(5) infinite; }
+  .chest-spark:nth-child(2) { animation-delay: -.8s; }
+  .chest-spark:nth-child(3) { animation-delay: -.4s; }
+  .chest-spark:nth-child(4) { animation-delay: -1.2s; }
+}
+
+@keyframes chest-open {
+  0%, 32%, 76%, 100% { transform: none; }
+  40%, 69% { transform: translateY(-3px) scaleY(.65); }
+}
+
+@keyframes chest-glow {
+  0%, 35%, 74%, 100% { opacity: 0; }
+  43%, 65% { opacity: 1; }
+  54% { opacity: .65; }
+}
+
+@keyframes chest-reward {
+  0%, 38%, 72%, 100% { opacity: 0; transform: translateY(9px) scale(.5); }
+  45% { opacity: 1; transform: translateY(2px) scaleX(1); }
+  49% { transform: translateY(1px) scaleX(.2); }
+  53%, 57% { transform: none; }
+  61% { transform: translateY(1px) scaleX(.2); }
+  65% { opacity: 1; transform: translateY(2px) scaleX(1); }
+}
+
+@keyframes chest-shine {
+  0%, 6% { opacity: 0; transform: none; }
+  8%, 21% { opacity: 1; }
+  23%, 100% { opacity: 0; transform: translateX(22px); }
+}
+
+@keyframes chest-twinkle {
+  0%, 100% { opacity: 1; transform: none; }
+  50% { opacity: .12; transform: scale(.35); }
+}

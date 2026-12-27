@@ -1,0 +1,10 @@
+.local
+.env*
+test-results
+playwright-report
+output
+dist
+node_modules
+supabase
+docs
+*.log

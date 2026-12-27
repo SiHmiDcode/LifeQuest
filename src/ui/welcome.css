@@ -1,0 +1,96 @@
+.welcome-screen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+.welcome-screen::backdrop { background: transparent; backdrop-filter: none; }
+.welcome {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  isolation: isolate;
+  background: linear-gradient(#11112cd1, transparent 50%, #0d0d24a6),
+    url('/assets/backgrounds/camp.png') 55% center/cover;
+}
+.welcome[data-auto=true] { animation: reveal-board .45s 2.35s ease-in both; }
+.intro-title {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 94%;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  transform: translateX(-50%);
+  text-shadow: 0 3px 0 #211642, 0 3px 17px #110e2a;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  overflow-wrap: anywhere;
+  font-weight: 900;
+  animation: title-in .55s ease-out both;
+}
+.intro-title .brand { font-size: clamp(1.7rem, 7vw, 4rem); }
+.intro-title .brand img { width: 1.6em; }
+.intro-title .brand span span { color: #dabaff; }
+.travelers, .intro-fire { position: absolute; bottom: 12%; }
+.travelers {
+  display: flex;
+  right: 46%;
+  align-items: end;
+  animation: arrive 1.35s 0.1s steps(18) both;
+}
+.travel-hero { width: min(35vw, 28vh, 225px); }
+.travel-pet { width: min(15vw, 13vh, 98px); }
+.intro-fire { left: 58%; width: min(24vw, 20vh, 155px); filter: drop-shadow(0 0 18px #ff853d); }
+.intro-fire i {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 5px;
+  height: 5px;
+  background: #ffde83;
+  animation: ember 1.2s steps(10) infinite;
+}
+.intro-fire i:nth-of-type(2) { left: 35%; animation-delay: -.4s; }
+.intro-fire i:nth-of-type(3) { left: 65%; animation-delay: -.8s; }
+.skip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  bottom: max(3%,env(safe-area-inset-bottom));
+  right: 5%;
+  border: 1px solid #d3c2ff88;
+  background: #1a1633e6;
+  padding: 10px 17px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.welcome[data-auto=false] .skip {
+  right: 50%;
+  translate: 50% 0;
+  white-space: nowrap;
+  padding-inline: 24px;
+  background: linear-gradient(#9566ff, #6a37cd);
+  box-shadow: 0 4px #39216b, 0 6px 22px #150d29aa;
+}
+@keyframes title-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes reveal-board { to { opacity: 0; } }
+@keyframes arrive {
+  0% { translate: -55vw 0; }
+  25% { translate: -34vw -6px; }
+  50% { translate: -19vw 0; }
+  75% { translate: -7vw -6px; }
+  100% { translate: 0 0; }
+}
+@keyframes ember { to { translate: 12px -72px; opacity: 0; } }
+@media (max-height: 480px) {
+  .intro-title { top: 10%; gap: 6px; }
+  .intro-title .brand { font-size: 1.7rem; }
+}

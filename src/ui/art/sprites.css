@@ -1,0 +1,237 @@
+.lq-sprite {
+  display: block;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  user-select: none;
+  overflow: visible;
+}
+
+.lq-sprite > g {
+  transform-origin: 50% 98%;
+}
+
+/* A resting sprite uses the first cel. Additional poses and effects only
+   become visible during playback, including when motion is toggled live. */
+.lq-frame-b, .lq-frame-c, .lq-frame-d, .lq-blink, .lq-spark, .lq-core,
+.lq-leaf, .lq-dragon-fire, .lq-dragon-spark { opacity: 0; }
+
+[data-motion='on'] {
+  .lq-sprite-hero {
+    --cycle: .84s;
+    animation: lq-breathe 2.35s ease-in-out infinite;
+  }
+
+  .lq-sprite-pet {
+    animation: lq-hop 2.7s ease-in-out infinite;
+  }
+
+  .lq-sprite-boss {
+    animation: lq-breathe 1.85s ease-in-out infinite;
+  }
+
+  .lq-sprite-hero[data-reacting=true] { animation: lq-cheer .56s ease-out; }
+  .lq-sprite-pet[data-reacting=true] { animation: lq-cheer .38s ease-out 2; }
+  .lq-sprite-boss[data-reacting=true] { animation: lq-wobble .62s ease-in-out; }
+
+  .lq-sprite-fire {
+    --cycle: .54s;
+    animation: lq-flicker 1.08s steps(4) infinite;
+  }
+
+  .lq-frame-a, .lq-frame-b, .lq-frame-c, .lq-frame-d {
+    animation: lq-cel var(--cycle) steps(1, end) infinite;
+  }
+  .lq-frame-b { animation-delay: calc(-.75 * var(--cycle)); }
+  .lq-frame-c { animation-delay: calc(-.5 * var(--cycle)); }
+  .lq-frame-d { animation-delay: calc(-.25 * var(--cycle)); }
+
+  .lq-blink { animation: lq-blink 4.3s steps(1, end) -1.4s infinite; }
+  .lq-sprite-pet .lq-blink { animation-duration: 3.1s; }
+  .lq-sprite-boss .lq-blink { animation-duration: 5.1s; }
+
+  .lq-cape {
+    transform-origin: 39% 56%;
+    animation: lq-cape 1.68s steps(5) infinite;
+  }
+  .lq-fringe {
+    transform-origin: 52% 33%;
+    animation: lq-fringe 2.35s steps(4) infinite;
+  }
+  .lq-weapon {
+    transform-origin: 77% 72%;
+    animation: lq-weapon 2.35s steps(5) infinite;
+  }
+  .lq-aura { animation: lq-twinkle 1.25s steps(4) infinite; }
+
+  .lq-tail {
+    transform-origin: 22% 72%;
+    animation: lq-wag 1.55s steps(7) infinite;
+  }
+  .lq-cat { transform-origin: 26% 81%; animation-duration: 2.25s; }
+  .lq-left-wing {
+    transform-origin: 22% 69%;
+    animation: lq-flap .9s steps(4) infinite;
+  }
+  .lq-right-wing {
+    transform-origin: 78% 69%;
+    animation: lq-flap .9s steps(4) infinite;
+    --angle: -42deg;
+  }
+
+  .lq-crown {
+    transform-origin: 50% 34%;
+    animation: lq-crown 1.85s steps(8) infinite;
+  }
+  .lq-glints { animation: lq-twinkle 1.85s steps(5) infinite; }
+  .lq-canopy { animation: lq-rustle 1.3s steps(4) infinite; }
+  .lq-leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lq-leaf 2.8s steps(13) infinite;
+  }
+  .lq-leaf.lq-late { animation-delay: -1.35s; }
+  .lq-core { animation: lq-pulse 1.85s steps(5) infinite; }
+  .lq-stone { animation: lq-float 1.4s steps(6) infinite; }
+  .lq-stone.lq-late { animation-delay: -.7s; }
+  .lq-dragon-fire {
+    transform-origin: 50% 56%;
+    animation: lq-exhale 2.6s steps(6) infinite;
+  }
+  .lq-dragon-spark { animation: lq-spit 2.6s steps(7) infinite; }
+  .lq-dragon-spark.lq-late { --drift: 24%; animation-delay: .16s; }
+
+  .lq-spark { animation: lq-spark 1.35s steps(9) infinite; }
+  .lq-spark.lq-late { --drift: 15%; animation-delay: -.9s; }
+  .lq-spark.lq-early { --drift: 8%; animation-delay: -.45s; }
+}
+
+[data-motion='off'] .lq-sprite > g {
+  animation: none;
+}
+
+@keyframes lq-breathe {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scale(1.035, .913) rotate(-2.5deg); }
+  76% { transform: scale(.995, 1.015) rotate(1deg); }
+}
+
+@keyframes lq-cheer {
+  15% { transform: scale(1.06, .9); }
+  46% { transform: translateY(-18%) rotate(6deg); }
+  72% { transform: scale(1.07, .92); }
+  88% { transform: translateY(-3%) rotate(-2deg); }
+}
+
+@keyframes lq-wobble {
+  20% { transform: scale(1.08,.87) rotate(-5deg); }
+  45% { transform: scale(.95,1.05) rotate(5deg); }
+  68% { transform: rotate(-3deg); }
+  85% { transform: rotate(2deg); }
+}
+
+@keyframes lq-hop {
+  0%, 48%, 92%, 100% { transform: translateY(0); }
+  25% { transform: rotate(5deg) scaleY(.93); }
+  54%, 74%, 88% { transform: scale(1.06, .86); }
+  64% { transform: translateY(-22%) rotate(-4deg); }
+  81% { transform: translateY(-10%) rotate(3deg); }
+}
+
+@keyframes lq-cel {
+  0% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+
+@keyframes lq-blink {
+  0%, 47%, 100% { opacity: 0; }
+  43% { opacity: 1; }
+}
+
+@keyframes lq-cape {
+  0%, 100% { transform: rotate(-3deg); }
+  42% { transform: rotate(13deg) scaleX(1.04); }
+  70% { transform: rotate(3deg); }
+}
+
+@keyframes lq-fringe {
+  0%, 100% { transform: translateY(0); }
+  42% { transform: translateY(2%) rotate(2deg); }
+  77% { transform: translateY(-1%) rotate(-3deg); }
+}
+
+@keyframes lq-weapon {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes lq-wag {
+  0%, 100% { transform: rotate(13deg); }
+  40% { transform: rotate(-20deg); }
+  68% { transform: rotate(7deg); }
+  80% { transform: rotate(-3deg); }
+}
+
+@keyframes lq-flap {
+  0%, 100% { transform: scaleY(.88); }
+  45% { transform: rotate(var(--angle, 42deg)); }
+}
+
+@keyframes lq-crown {
+  0%, 100% { transform: rotate(-3deg); }
+  40% { transform: translateY(3%) rotate(7deg); }
+  66% { transform: translateY(-8%) rotate(-7deg); }
+  82% { transform: translateY(1%) rotate(2deg); }
+}
+
+@keyframes lq-twinkle {
+  0%, 100% { opacity: .3; }
+  45% { opacity: 1; transform: translateY(-5%); }
+}
+
+@keyframes lq-rustle {
+  0%, 100% { transform: translateX(-2%); }
+  50% { transform: translate(3%, -2%); }
+}
+
+@keyframes lq-leaf {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  40% { transform: translate(-45%, 175%) rotate(120deg); }
+  75% { opacity: 1; transform: translate(65%, 400%) rotate(250deg); }
+  100% { opacity: 0; transform: translate(-35%, 610%) rotate(360deg); }
+}
+
+@keyframes lq-pulse {
+  0%, 90%, 100% { opacity: 0; }
+  50% { opacity: 1; filter: drop-shadow(0 0 3px #91fff3); }
+}
+
+@keyframes lq-float {
+  0%, 100% { transform: translateY(1%); }
+  50% { transform: translateY(-13%); }
+}
+
+@keyframes lq-exhale {
+  0%, 34%, 77%, 100% { opacity: 0; transform: scale(.3); }
+  44% { opacity: 1; transform: scale(1.1, 1.25); }
+  55% { opacity: 1; transform: scale(.9, .75) rotate(-8deg); }
+  66% { opacity: 1; transform: scale(1.15, 1.35) rotate(8deg); }
+}
+
+@keyframes lq-spit {
+  0%, 42% { opacity: 0; transform: translateY(0); }
+  47%, 60% { opacity: 1; }
+  73%, 100% { opacity: 0; transform: translate(var(--drift, -24%), 32%); }
+}
+
+@keyframes lq-flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: .91; }
+}
+
+@keyframes lq-spark {
+  0% { opacity: 0; transform: translate(0, 0); }
+  24% { opacity: 1; transform: translate(4%, -15%); }
+  76% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, -16%), -55%); }
+}
